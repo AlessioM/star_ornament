@@ -1,0 +1,5 @@
+build/
+exports/
+renders/
+HANDOFF.md
+.DS_Store
