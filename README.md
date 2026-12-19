@@ -22,7 +22,7 @@ Ready-to-print files of the **collapsed** (print) state, in [`models/`](models):
 
 | Model | Star | Rings | Twist | Print size (mm) | Extended height | STL | 3MF |
 |---|---|---|---|---|---|---|---|
-| `8ring_twisted` (main design) | 10-point | 8 | 90° | 114 × 119 × 38 | ≈ 120 mm | [STL](models/8ring_twisted.stl) | [3MF](models/8ring_twisted.3mf) |
+| `8ring_twisted` (main design, ✅ print-tested) | 10-point | 8 | 90° | 114 × 119 × 38 | ≈ 120 mm | [STL](models/8ring_twisted.stl) | [3MF](models/8ring_twisted.3mf) |
 | `mini_ruby` | 5-point | 4 | 0° | 75 × 71 × 30 | ≈ 60 mm | [STL](models/mini_ruby.stl) | [3MF](models/mini_ruby.3mf) |
 | `snow_six` | 6-point | 6 | −30° | 83 × 95 × 37 | ≈ 93 mm | [STL](models/snow_six.stl) | [3MF](models/snow_six.3mf) |
 | `gold_spiral` | 8-point | 7 | 60° | 111 × 111 × 38 | ≈ 110 mm | [STL](models/gold_spiral.stl) | [3MF](models/gold_spiral.3mf) |
@@ -40,10 +40,11 @@ On a file's GitHub page, use the **Download raw file** button.
   on the first layer, or the rings will stick together.
 - To deploy it, hold the outer ring and pull the star up. Each ring slides out, then clicks
   over its snap bumps and stays extended.
-- **Not print-tested yet.** The 0.4 mm `clearance` and 0.25 mm `detent_interference` are
-  guesses for a typical FDM printer. If the rings stick, raise `clearance`. If they won't
-  stay extended, raise `detent_interference`. Large twists (above about 60°) make the lock's
-  overhangs steeper, so print a small test first.
+- **Print-tested:** `8ring_twisted` (the main design, with a 90° twist) printed successfully
+  with the default settings: 0.4 mm `clearance` and 0.25 mm `detent_interference`.
+- The other five configs use the same lock settings but haven't been printed yet. If the
+  rings stick on your printer, raise `clearance`. If they won't stay extended, raise
+  `detent_interference`.
 
 ## Customizing
 
