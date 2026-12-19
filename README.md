@@ -16,6 +16,48 @@ Customizer.
   <img src="images/section.png" width="32%" alt="Cut-away view showing the sliding lock">
 </p>
 
+## New: telescoping star ball
+
+A second design in [`ball/`](ball): a star-shaped **ball** that also prints flat. Hang it by
+the star and it opens up. The rings are numbered from the inside out. The odd rings rise and
+the even rings drop, so the widest ring ends up at the equator (with 5 rings, top to bottom:
+1 3 5 4 2).
+
+<p>
+  <img src="ball/images/ball_deployed_rings.png" width="32%" alt="Ball deployed, one colour per ring">
+  <img src="ball/images/ball_collapsed.png" width="32%" alt="Ball collapsed for printing">
+  <img src="ball/images/ball_section.png" width="32%" alt="Cut-away of the ball's locks">
+</p>
+
+| Model | Rings | Size | Print height | STL | 3MF |
+|---|---|---|---|---|---|
+| `ball_11` | 11 | 112 mm across, 100 mm tall | 23 mm | [STL](ball/models/ball_11.stl) | [3MF](ball/models/ball_11.3mf) |
+| `ball_test_3ring` (lock test) | 3 | 50 mm across | 33 mm | [STL](ball/models/ball_test_3ring.stl) | [3MF](ball/models/ball_test_3ring.3mf) |
+
+**How it locks:** rings that touch when deployed (k and k+2) aren't next to each other in the
+print. Ring k+1 sits between them. The outer ring of each pair has tabs that reach inward
+across ring k+1, through notches in it, and catch a lip on the inner ring. Ring k+1 moves the
+other way while the ball opens, so its notches slide off the tabs. The same tabs stop every
+ring from sliding out the wrong side. All catching surfaces are at 45°, so it needs no
+supports. The only overhangs are the notch roofs, which are short bridges of about 5 mm.
+
+**Notes:**
+- There are no snap bumps. The ball holds its shape while it hangs: the rising rings hang
+  from the top cap and the dropping rings hang from the equator ring. Set down, it collapses.
+- The bottom has an opening about 35 mm across. The top cap slides out through the lowest
+  ring, so the hole is the size of the cap.
+- 11 rings need a ball at least about 104 mm across. Near the poles the rings get short, and
+  each tab has to be as tall as it reaches, to keep 45° surfaces. With fewer rings it can be
+  smaller.
+- The top cap is hollow, open at the bottom, with a 45° roof.
+- **Status:** the geometry is checked (piece count, overlaps, and a lock sweep with
+  `tools/ball_sweep.py`), and the first 11-ring print is under way. It hasn't been
+  print-tested yet.
+
+Customize it in `ball/ball_ornament.scad` (ring count, ball size, star shape, walls, lock).
+If a combination doesn't fit, the model stops with a message naming the ring that is too
+short.
+
 ## Download
 
 Ready-to-print files of the **collapsed** (print) state, in [`models/`](models):
@@ -80,6 +122,10 @@ use a shallower star (higher `valley_ratio`).
 | `tools/stl_check.py` | Volume, bounding box and separate-body count of an ASCII STL. |
 | `tools/make_variants.py` | Writes the five variant configs into `star_ornament.json`. |
 | `tools/lineup.scad` | Scene for the group render (reads deployed and collapsed STLs from `exports/`). |
+| `ball/ball_ornament.scad` | The star ball design. All settings are at the top. |
+| `ball/models/`, `ball/images/` | Ready-to-print ball files and its renders. |
+| `tools/ball_sweep.py` | Lock test for the ball: slides every pair of rings that could touch along its path and reports any overlap. |
+| `sketches/` | Early concept sketches for the ball. |
 
 ## License
 
