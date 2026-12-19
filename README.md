@@ -16,7 +16,11 @@ Customizer.
   <img src="images/section.png" width="32%" alt="Cut-away view showing the sliding lock">
 </p>
 
-## New: telescoping star ball
+## 🚧 Work in progress: telescoping star ball
+
+> **⚠️ Work in progress — not ready to print.** The first 11-ring print fell apart. The
+> files below are kept for reference while the
+> design is reworked. Print the tree above instead.
 
 A second design in [`ball/`](ball): a star-shaped **ball** that also prints flat. Hang it by
 the star and it opens up. The rings are numbered from the inside out. The odd rings rise and
@@ -31,7 +35,7 @@ the even rings drop, so the widest ring ends up at the equator (with 5 rings, to
 
 | Model | Rings | Size | Print height | STL | 3MF |
 |---|---|---|---|---|---|
-| `ball_11` | 11 | 112 mm across, 100 mm tall | 23 mm | [STL](ball/models/ball_11.stl) | [3MF](ball/models/ball_11.3mf) |
+| `ball_11` (🚧 failed first print) | 11 | 112 mm across, 100 mm tall | 23 mm | [STL](ball/models/ball_11.stl) | [3MF](ball/models/ball_11.3mf) |
 | `ball_test_3ring` (lock test) | 3 | 50 mm across | 33 mm | [STL](ball/models/ball_test_3ring.stl) | [3MF](ball/models/ball_test_3ring.3mf) |
 
 **How it locks:** rings that touch when deployed (k and k+2) aren't next to each other in the
@@ -50,9 +54,9 @@ supports. The only overhangs are the notch roofs, which are short bridges of abo
   each tab has to be as tall as it reaches, to keep 45° surfaces. With fewer rings it can be
   smaller.
 - The top cap is hollow, open at the bottom, with a 45° roof.
-- **Status:** the geometry is checked (piece count, overlaps, and a lock sweep with
-  `tools/ball_sweep.py`), and the first 11-ring print is under way. It hasn't been
-  print-tested yet.
+- **Status: work in progress.** The geometry passes the checks (piece count, overlaps, and
+  a lock sweep with `tools/ball_sweep.py`), but the first 11-ring print fell apart, so the
+  design needs rework.
 
 Customize it in `ball/ball_ornament.scad` (ring count, ball size, star shape, walls, lock).
 If a combination doesn't fit, the model stops with a message naming the ring that is too
@@ -122,7 +126,7 @@ use a shallower star (higher `valley_ratio`).
 | `tools/stl_check.py` | Volume, bounding box and separate-body count of an ASCII STL. |
 | `tools/make_variants.py` | Writes the five variant configs into `star_ornament.json`. |
 | `tools/lineup.scad` | Scene for the group render (reads deployed and collapsed STLs from `exports/`). |
-| `ball/ball_ornament.scad` | The star ball design. All settings are at the top. |
+| `ball/ball_ornament.scad` | The star ball design (work in progress). All settings are at the top. |
 | `ball/models/`, `ball/images/` | Ready-to-print ball files and its renders. |
 | `tools/ball_sweep.py` | Lock test for the ball: slides every pair of rings that could touch along its path and reports any overlap. |
 | `sketches/` | Early concept sketches for the ball. |
