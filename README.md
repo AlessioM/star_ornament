@@ -8,6 +8,9 @@ The whole design is one parametric [OpenSCAD](https://openscad.org) file. You ca
 the size, number of rings, star shape, twist, wavy crests, bauble cut-outs and more in the
 Customizer.
 
+**On Printables:** [Parametric Holiday Decoration](https://www.printables.com/model/1965330-parametric-holiday-decoration)
+(download, post a make, leave a comment).
+
 ![All variants, extended and collapsed](images/lineup.png)
 
 <p>
