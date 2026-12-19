@@ -16,11 +16,16 @@ Customizer.
   <img src="images/section.png" width="32%" alt="Cut-away view showing the sliding lock">
 </p>
 
-## 🚧 Work in progress: telescoping star ball
+**Printed:** `8ring_twisted` extended on a stand (left) and collapsed straight off the
+printer (right).
 
-> **⚠️ Work in progress — not ready to print.** The first 11-ring print fell apart. The
-> files below are kept for reference while the
-> design is reworked. Print the tree above instead.
+![8ring_twisted print, extended and collapsed](images/photos/tree_8ring_twisted_print.jpg)
+
+## 🚧 Under development: telescoping star ball
+
+> **⚠️ Under development.** The first 11-ring print (v1) fell apart. v2 has a deeper lock
+> and thicker walls. Its 3-ring test print works (photo below). The bigger v2 balls haven't
+> been printed yet. For a proven print, use the tree further down.
 
 A second design in [`ball/`](ball): a star-shaped **ball** that also prints flat. Hang it by
 the star and it opens up. The rings are numbered from the inside out. The odd rings rise and
@@ -35,8 +40,13 @@ the even rings drop, so the widest ring ends up at the equator (with 5 rings, to
 
 | Model | Rings | Size | Print height | STL | 3MF |
 |---|---|---|---|---|---|
-| `ball_11` (🚧 failed first print) | 11 | 112 mm across, 100 mm tall | 23 mm | [STL](ball/models/ball_11.stl) | [3MF](ball/models/ball_11.3mf) |
-| `ball_test_3ring` (lock test) | 3 | 50 mm across | 33 mm | [STL](ball/models/ball_test_3ring.stl) | [3MF](ball/models/ball_test_3ring.3mf) |
+| `ball_test_3ring_v2` (lock test, ✅ test print works) | 3 | 50 mm across | 32 mm | [STL](ball/models/ball_test_3ring_v2.stl) | [3MF](ball/models/ball_test_3ring_v2.3mf) |
+| `ball_5_v2` (next step, not printed yet) | 5 | 72 mm across, 62 mm tall | 24 mm | [STL](ball/models/ball_5_v2.stl) | [3MF](ball/models/ball_5_v2.3mf) |
+| `ball_9_v2` (full ball, not printed yet) | 9 | 112 mm across, 101 mm tall | 26 mm | [STL](ball/models/ball_9_v2.stl) | [3MF](ball/models/ball_9_v2.3mf) |
+
+**Test print:** the 3-ring v2 lock test, collapsed as printed (left) and opened by the star (right).
+
+![3-ring v2 ball test print, collapsed and deployed](ball/images/ball_test_3ring_v2_print.jpg)
 
 **How it locks:** rings that touch when deployed (k and k+2) aren't next to each other in the
 print. Ring k+1 sits between them. The outer ring of each pair has tabs that reach inward
@@ -48,15 +58,17 @@ supports. The only overhangs are the notch roofs, which are short bridges of abo
 **Notes:**
 - There are no snap bumps. The ball holds its shape while it hangs: the rising rings hang
   from the top cap and the dropping rings hang from the equator ring. Set down, it collapses.
-- The bottom has an opening about 35 mm across. The top cap slides out through the lowest
+- The bottom has an opening about 30 mm across (9-ring ball). The top cap slides out through the lowest
   ring, so the hole is the size of the cap.
-- 11 rings need a ball at least about 104 mm across. Near the poles the rings get short, and
-  each tab has to be as tall as it reaches, to keep 45° surfaces. With fewer rings it can be
-  smaller.
+- v2 lock: lips 2 mm deep (1.6 mm of catch past the 0.4 mm clearance, twice v1's), 2 mm
+  walls, tabs 6 mm wide and 1.8 mm thick at the tip. With this lock, 11 rings need a ball
+  at least about 124 mm across. Near the poles the rings get short, and each tab has to be
+  as tall as it reaches, to keep 45° surfaces. With fewer rings it can be smaller.
 - The top cap is hollow, open at the bottom, with a 45° roof.
-- **Status: work in progress.** The geometry passes the checks (piece count, overlaps, and
-  a lock sweep with `tools/ball_sweep.py`), but the first 11-ring print fell apart, so the
-  design needs rework.
+- **Status: under development.** v1 (11 rings, 1.6 mm walls, 0.8 mm catch) fell apart
+  when printed. The v2 3-ring test print works. The 5- and 9-ring v2 balls pass the geometry
+  checks (piece count, overlaps, and a lock sweep with `tools/ball_sweep.py`) but haven't
+  been printed yet.
 
 Customize it in `ball/ball_ornament.scad` (ring count, ball size, star shape, walls, lock).
 If a combination doesn't fit, the model stops with a message naming the ring that is too

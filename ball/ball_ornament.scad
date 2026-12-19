@@ -15,7 +15,7 @@
 
 /* [Overall] */
 // Rings, counted from the inside out (odd: the outermost ring is the equator)
-ring_count=11; // [3:2:15]
+ring_count=9; // [3:2:15]
 // Equator radius to the star points
 ball_radius=56; // [20:1:100]
 // Ball height relative to its width (1 = as tall as the star points are wide)
@@ -29,20 +29,20 @@ ball_color="#c0392b"; // color
 ring_colors=false;
 /* [Rings] */
 // Wall of each ring at its widest
-wall_width=1.6; // [1.2:0.1:4]
+wall_width=2; // [1.2:0.1:4]
 // Wall left at the thin far edge of each ring's visible band
 min_edge=1.2; // [0.6:0.1:3]
 clearance=0.4; // [0.2:0.05:1]
 /* [Lock] */
 // How far the lip on each inner ring reaches out under its partner's tabs
-lip_depth=1.2; // [0.6:0.1:2.5]
+lip_depth=2; // [0.6:0.1:2.5]
 // Height of the vertical face of each lip
 lip_height=0.8; // [0.4:0.1:2]
 // Tabs per locked pair (a divisor of 2 x star_points keeps them on star faces)
 tab_count=5; // [2:1:10]
-tab_width=4; // [2:0.5:8]
+tab_width=6; // [2:0.5:8]
 // Thickness of each tab at its tip
-tab_tip=1.4; // [0.8:0.1:3]
+tab_tip=1.8; // [0.8:0.1:3]
 // Extra room above each tab inside its notch (the notch roof is a short bridge)
 notch_clearance=0.5; // [0.2:0.05:1.5]
 // Depth of the innermost dropping ring's stop tabs into the top cap
