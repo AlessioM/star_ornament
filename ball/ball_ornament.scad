@@ -49,7 +49,7 @@ notch_clearance=0.5; // [0.2:0.05:1.5]
 cap_stop=1.2; // [0.6:0.1:3]
 /* [Top cap] */
 // Hollow the top cap from below (saves print time and filament)
-hollow_cap=true;
+hollow_cap=false;
 // Wall left around the hollow
 cap_shell=2.0; // [1.2:0.1:5]
 /* [Hanging star] */
@@ -187,7 +187,14 @@ module tabs(m) {
 module notches(m) {
  w=tab_width+2*c;
  if(m>0 && !rises(m)) strips(U_ANG,w,notch_top_z(m),H(m)+1);
- if(m>0 && rises(m)) strips(D_ANG,w,-1,notch_bot_z(m));
+ if(m>0 && rises(m)) {
+  // The solid top cap only needs the notches at its rim, where the stop tabs reach in
+  if(m==n-1 && !hollow_cap) difference() {
+   strips(D_ANG,w,-1,notch_bot_z(m));
+   prism(tipD(m-1)-c,-2,notch_bot_z(m)+1);
+  }
+  else strips(D_ANG,w,-1,notch_bot_z(m));
+ }
 }
 module eye() {
  star_eye=[for(i=[0:9]) let(a=90+i*36, r=i%2==0?eye_radius:eye_radius*0.5) [r*cos(a),r*sin(a)]];

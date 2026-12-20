@@ -24,58 +24,68 @@ printer (right).
 
 ![8ring_twisted print, extended and collapsed](images/photos/tree_8ring_twisted_print.jpg)
 
-## 🚧 Under development: telescoping star ball
+## 🚧 Under development: telescoping ball
 
-> **⚠️ Under development.** The first 11-ring print (v1) fell apart. v2 has a deeper lock
-> and thicker walls. Its 3-ring test print works (photo below). The bigger v2 balls haven't
-> been printed yet. For a proven print, use the tree further down.
+> **⚠️ Under development.** v1 (11 rings) and v2 (9 rings) both printed fine but fell apart
+> when opened. v3 is a redesign with three different locks. None of the v3 files has been
+> printed yet. For a proven print, use the tree further down.
 
-A second design in [`ball/`](ball): a star-shaped **ball** that also prints flat. Hang it by
-the star and it opens up. The rings are numbered from the inside out. The odd rings rise and
-the even rings drop, so the widest ring ends up at the equator (with 5 rings, top to bottom:
-1 3 5 4 2).
+A second design in [`ball/`](ball): a **ball** that prints flat and opens into a sphere
+when you hang it up.
+
+![v3 designs: deployed (top) and as printed (bottom). Left to right: stack + lip, stack + click, shelf](ball/images/v3/v3_overview.png)
+
+**Why v2 fell apart:** only rings that sit next to each other in the print held together
+(the 3-ring test and the two largest rings of the 9-ring ball). All other pairs had a ring
+between them in the print, so their tabs had to reach across it and only caught the inner
+ring at a 1.8 mm tip. Their 45° catch faces then pushed the inner ring inward until it
+slipped through.
+
+### v3: three locks
+
+| Design | File | How it locks |
+|---|---|---|
+| **Stack + lip** (recommended) | `ball/ball_stack.scad`, `lock="lip"` | The top half is printed standing on the bottom half, separated by one 0.2 mm layer. Every ring locks to its direct neighbour with lips that run all the way round. |
+| **Stack + click** | `ball/ball_stack.scad`, `lock="click"` | Same, plus 3 small bumps per joint that each lip snaps past at the end of its travel, so the ball stays open when set down. Tune with `click_depth`. |
+| **Shelf** | `ball/ball_shelf.scad` | The v2 layout (top to bottom 1 3 5 4 2, everything in one layer), with 4 mm guide tabs and 30° catch faces. No separation step, but the locks still reach across a ring. |
+
+| Model | Rings | Size | STL | 3MF |
+|---|---|---|---|---|
+| `ball_stack_lip_test5` (print this first) | 5 | 60 mm | [STL](ball/models/ball_stack_lip_test5.stl) | [3MF](ball/models/ball_stack_lip_test5.3mf) |
+| `ball_stack_click_test5` | 5 | 60 mm | [STL](ball/models/ball_stack_click_test5.stl) | [3MF](ball/models/ball_stack_click_test5.3mf) |
+| `ball_shelf_test5` | 5 | 72 mm | [STL](ball/models/ball_shelf_test5.stl) | [3MF](ball/models/ball_shelf_test5.3mf) |
+| `ball_stack_lip_13` | 13 | 90 mm across, 80 mm tall | [STL](ball/models/ball_stack_lip_13.stl) | [3MF](ball/models/ball_stack_lip_13.3mf) |
+| `ball_stack_click_13` | 13 | 90 mm across, 80 mm tall | [STL](ball/models/ball_stack_click_13.stl) | [3MF](ball/models/ball_stack_click_13.3mf) |
+| `ball_shelf_9` | 9 | 112 mm across | [STL](ball/models/ball_shelf_9.stl) | [3MF](ball/models/ball_shelf_9.3mf) |
+
+**Printing the stacked versions:**
+- Print at 0.2 mm layers: the release gap between the halves is exactly one layer.
+- After printing, pull the top half off the bottom half once (twist a little if it's stuck).
+  Then hang it by the eye and it opens.
+- The bottom is flat (about 33 mm across on the 13-ring ball) for bed adhesion.
+
+![Cross-section of the stacked design, deployed and as printed](ball/images/v3/stack_profile_deployed.png)
+
+### Earlier versions (v1, v2)
+
+The star-shaped v2 is still in `ball/ball_ornament.scad`. It works as a 3-ring test, but the
+9-ring ball fell apart.
 
 <p>
-  <img src="ball/images/ball_deployed_rings.png" width="32%" alt="Ball deployed, one colour per ring">
-  <img src="ball/images/ball_collapsed.png" width="32%" alt="Ball collapsed for printing">
-  <img src="ball/images/ball_section.png" width="32%" alt="Cut-away of the ball's locks">
+  <img src="ball/images/ball_deployed_rings.png" width="32%" alt="v2 ball deployed, one colour per ring">
+  <img src="ball/images/ball_collapsed.png" width="32%" alt="v2 ball collapsed for printing">
+  <img src="ball/images/ball_section.png" width="32%" alt="Cut-away of the v2 locks">
 </p>
 
 | Model | Rings | Size | Print height | STL | 3MF |
 |---|---|---|---|---|---|
-| `ball_test_3ring_v2` (lock test, ✅ test print works) | 3 | 50 mm across | 32 mm | [STL](ball/models/ball_test_3ring_v2.stl) | [3MF](ball/models/ball_test_3ring_v2.3mf) |
-| `ball_5_v2` (next step, not printed yet) | 5 | 72 mm across, 62 mm tall | 24 mm | [STL](ball/models/ball_5_v2.stl) | [3MF](ball/models/ball_5_v2.3mf) |
-| `ball_9_v2` (full ball, not printed yet) | 9 | 112 mm across, 101 mm tall | 26 mm | [STL](ball/models/ball_9_v2.stl) | [3MF](ball/models/ball_9_v2.3mf) |
+| `ball_test_3ring_v2` (✅ test print works) | 3 | 50 mm across | 32 mm | [STL](ball/models/ball_test_3ring_v2.stl) | [3MF](ball/models/ball_test_3ring_v2.3mf) |
+| `ball_5_v2` (not printed) | 5 | 72 mm across, 62 mm tall | 24 mm | [STL](ball/models/ball_5_v2.stl) | [3MF](ball/models/ball_5_v2.3mf) |
+| `ball_9_v2` (❌ printed, fell apart) | 9 | 112 mm across, 101 mm tall | 26 mm | [STL](ball/models/ball_9_v2.stl) | [3MF](ball/models/ball_9_v2.3mf) |
 
 **Test print:** the 3-ring v2 lock test, collapsed as printed (left) and opened by the star (right).
 
 ![3-ring v2 ball test print, collapsed and deployed](ball/images/ball_test_3ring_v2_print.jpg)
-
-**How it locks:** rings that touch when deployed (k and k+2) aren't next to each other in the
-print. Ring k+1 sits between them. The outer ring of each pair has tabs that reach inward
-across ring k+1, through notches in it, and catch a lip on the inner ring. Ring k+1 moves the
-other way while the ball opens, so its notches slide off the tabs. The same tabs stop every
-ring from sliding out the wrong side. All catching surfaces are at 45°, so it needs no
-supports. The only overhangs are the notch roofs, which are short bridges of about 5 mm.
-
-**Notes:**
-- There are no snap bumps. The ball holds its shape while it hangs: the rising rings hang
-  from the top cap and the dropping rings hang from the equator ring. Set down, it collapses.
-- The bottom has an opening about 30 mm across (9-ring ball). The top cap slides out through the lowest
-  ring, so the hole is the size of the cap.
-- v2 lock: lips 2 mm deep (1.6 mm of catch past the 0.4 mm clearance, twice v1's), 2 mm
-  walls, tabs 6 mm wide and 1.8 mm thick at the tip. With this lock, 11 rings need a ball
-  at least about 124 mm across. Near the poles the rings get short, and each tab has to be
-  as tall as it reaches, to keep 45° surfaces. With fewer rings it can be smaller.
-- The top cap is hollow, open at the bottom, with a 45° roof.
-- **Status: under development.** v1 (11 rings, 1.6 mm walls, 0.8 mm catch) fell apart
-  when printed. The v2 3-ring test print works. The 5- and 9-ring v2 balls pass the geometry
-  checks (piece count, overlaps, and a lock sweep with `tools/ball_sweep.py`) but haven't
-  been printed yet.
-
-Customize it in `ball/ball_ornament.scad` (ring count, ball size, star shape, walls, lock).
-If a combination doesn't fit, the model stops with a message naming the ring that is too
-short.
 
 ## Download
 
@@ -141,9 +151,11 @@ use a shallower star (higher `valley_ratio`).
 | `tools/stl_check.py` | Volume, bounding box and separate-body count of an ASCII STL. |
 | `tools/make_variants.py` | Writes the five variant configs into `star_ornament.json`. |
 | `tools/lineup.scad` | Scene for the group render (reads deployed and collapsed STLs from `exports/`). |
-| `ball/ball_ornament.scad` | The star ball design (work in progress). All settings are at the top. |
+| `ball/ball_stack.scad`, `ball/ball_shelf.scad` | The v3 ball designs (work in progress). All settings are at the top. |
+| `ball/ball_ornament.scad` | The v2 star ball. |
 | `ball/models/`, `ball/images/` | Ready-to-print ball files and its renders. |
-| `tools/ball_sweep.py` | Lock test for the ball: slides every pair of rings that could touch along its path and reports any overlap. |
+| `tools/ball_sweep.py` | Lock test for the v2 ball and `ball_shelf.scad` (`BALL_SCAD=ball/ball_shelf.scad`): slides every pair of rings that could touch along its path and reports any overlap. |
+| `tools/stack_sweep.py` | Lock test for `ball_stack.scad`: slides each pair of neighbouring rings from print to deployed position and checks the stop. |
 | `sketches/` | Early concept sketches for the ball. |
 
 ## License

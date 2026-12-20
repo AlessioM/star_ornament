@@ -6,6 +6,7 @@ intersection volume (mm^3). Run from the project folder:
 
   python3 tools/ball_sweep.py -D ring_count=3 -D ball_radius=25
   python3 tools/ball_sweep.py                   # settings as in the file
+  BALL_SCAD=ball/ball_shelf.scad python3 tools/ball_sweep.py   # the v3 shelf lock
 
 Pairs tested: every ring with the next ring in (m, m+1) and the one after that (m, m+2),
 which covers every pair a tab can reach. Offsets are of the inner ring relative to the outer
@@ -25,7 +26,7 @@ import os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MAIN = os.path.join(HERE, "ball", "ball_ornament.scad")
+MAIN = os.environ.get("BALL_SCAD", os.path.join(HERE, "ball", "ball_ornament.scad"))
 OPENSCAD = os.environ.get("OPENSCAD", "/opt/homebrew/bin/openscad")
 
 
